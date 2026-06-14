@@ -29,7 +29,7 @@ class Ninja_QC_Public {
         // Widget styles (with timestamp for cache busting)
         wp_enqueue_style(
             'nqc-public-styles',
-            NINJA_QC_PLUGIN_URL . 'public/css/nqc-public.css',
+            NINJA_QC_PLUGIN_URL . 'public/css/ninja-qc-public.css',
             [],
             NINJA_QC_VERSION . '.' . time()
         );
@@ -37,7 +37,7 @@ class Ninja_QC_Public {
         // Widget script (with timestamp for cache busting)
         wp_enqueue_script(
             'nqc-public-script',
-            NINJA_QC_PLUGIN_URL . 'public/js/nqc-public.js',
+            NINJA_QC_PLUGIN_URL . 'public/js/ninja-qc-public.js',
             ['jquery'],
             NINJA_QC_VERSION . '.' . time(),
             true

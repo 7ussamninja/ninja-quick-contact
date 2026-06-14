@@ -99,7 +99,7 @@ class Ninja_QC_Admin {
         // Admin styles (with cache busting)
         wp_enqueue_style(
             'nqc-admin-styles',
-            NINJA_QC_PLUGIN_URL . 'admin/css/nqc-admin.css',
+            NINJA_QC_PLUGIN_URL . 'admin/css/ninja-qc-admin.css',
             ['font-awesome'],
             NINJA_QC_VERSION . '.' . time()
         );
@@ -119,7 +119,7 @@ class Ninja_QC_Admin {
         // Admin script (with cache busting)
         wp_enqueue_script(
             'nqc-admin-script',
-            NINJA_QC_PLUGIN_URL . 'admin/js/nqc-admin.js',
+            NINJA_QC_PLUGIN_URL . 'admin/js/ninja-qc-admin.js',
             ['jquery', 'wp-color-picker', 'jquery-ui-sortable'],
             NINJA_QC_VERSION . '.' . time(),
             true
