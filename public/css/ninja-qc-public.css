@@ -1,0 +1,455 @@
+/**
+ * Ninja Quick Contact - Frontend Styles
+ * Author: Ninja (7ussam)
+ * Author URI: https://github.com/7ussamninja
+ */
+
+/* Container */
+#nqc-floating-widget {
+    position: fixed;
+    z-index: 999999;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    direction: ltr;
+}
+
+/* Default positioning for Arabic sites - Always on the right */
+#nqc-floating-widget.nqc-position-bottom-right,
+#nqc-floating-widget.nqc-position-bottom-left {
+    bottom: 30px;
+}
+
+#nqc-floating-widget.nqc-position-top-right,
+#nqc-floating-widget.nqc-position-top-left {
+    top: 30px;
+}
+
+/* Right side positioning (default for Arabic) */
+#nqc-floating-widget.nqc-position-bottom-right,
+#nqc-floating-widget.nqc-position-top-right {
+    right: 30px;
+}
+
+/* Left side positioning */
+#nqc-floating-widget.nqc-position-bottom-left,
+#nqc-floating-widget.nqc-position-top-left {
+    left: 30px;
+}
+
+/* Overlay */
+.nqc-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 999998; /* Lower than buttons so they remain clickable */
+}
+
+.nqc-overlay.nqc-active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Buttons Base */
+.nqc-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 50%;
+    border: none;
+    outline: none;
+    user-select: none;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    color: white;
+}
+
+.nqc-button:focus {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+/* SVG Icons */
+.nqc-button svg {
+    width: 20px;
+    height: 20px;
+    z-index: 1;
+    position: relative;
+    transition: transform 0.3s ease;
+    fill: currentColor;
+}
+
+/* Legacy Font Awesome support (fallback) */
+.nqc-button i {
+    font-size: 20px;
+    z-index: 1;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+/* Main Button */
+.nqc-main-button {
+    width: 60px;
+    height: 60px;
+    position: relative;
+    transform-origin: center;
+    z-index: 1000001; /* Higher than overlay to be clickable */
+}
+
+.nqc-main-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: inherit;
+}
+
+.nqc-main-button:hover {
+    transform: translateY(-3px) scale(1.05);
+}
+
+.nqc-main-button:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.nqc-main-button svg {
+    width: 24px;
+    height: 24px;
+}
+
+.nqc-main-button i {
+    font-size: 24px;
+}
+
+.nqc-main-button.nqc-active svg,
+.nqc-main-button.nqc-active i {
+    transform: rotate(45deg);
+}
+
+/* Contact Options Container */
+.nqc-contact-options {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px) scale(0.8);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 1000000; /* Higher than overlay to be clickable */
+}
+
+.nqc-contact-options.nqc-active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+/* Position variations */
+.nqc-position-bottom-right .nqc-contact-options,
+.nqc-position-bottom-left .nqc-contact-options {
+    bottom: 75px;
+}
+
+.nqc-position-top-right .nqc-contact-options,
+.nqc-position-top-left .nqc-contact-options {
+    top: 75px;
+}
+
+.nqc-position-bottom-right .nqc-contact-options,
+.nqc-position-top-right .nqc-contact-options {
+    right: 0;
+}
+
+.nqc-position-bottom-left .nqc-contact-options,
+.nqc-position-top-left .nqc-contact-options {
+    left: 0;
+}
+
+/* Option Buttons */
+.nqc-option-button {
+    width: 50px;
+    height: 50px;
+    transform: translateX(20px);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.nqc-position-bottom-left .nqc-option-button,
+.nqc-position-top-left .nqc-option-button {
+    transform: translateX(-20px);
+}
+
+.nqc-contact-options.nqc-active .nqc-option-button {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* Stagger animation */
+.nqc-contact-options.nqc-active .nqc-option-button:nth-child(1) {
+    transition-delay: 0.1s;
+}
+
+.nqc-contact-options.nqc-active .nqc-option-button:nth-child(2) {
+    transition-delay: 0.15s;
+}
+
+.nqc-contact-options.nqc-active .nqc-option-button:nth-child(3) {
+    transition-delay: 0.2s;
+}
+
+.nqc-contact-options.nqc-active .nqc-option-button:nth-child(4) {
+    transition-delay: 0.25s;
+}
+
+.nqc-contact-options.nqc-active .nqc-option-button:nth-child(5) {
+    transition-delay: 0.3s;
+}
+
+.nqc-contact-options.nqc-active .nqc-option-button:nth-child(6) {
+    transition-delay: 0.35s;
+}
+
+.nqc-contact-options.nqc-active .nqc-option-button:nth-child(7) {
+    transition-delay: 0.4s;
+}
+
+.nqc-contact-options.nqc-active .nqc-option-button:nth-child(8) {
+    transition-delay: 0.45s;
+}
+
+/* Button hover effects */
+.nqc-option-button:hover {
+    transform: translateY(-2px) scale(1.1);
+}
+
+.nqc-option-button:hover svg,
+.nqc-option-button:hover i {
+    transform: rotate(10deg) scale(1.1);
+}
+
+/* Ripple effect */
+.nqc-button::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease;
+}
+
+.nqc-button:active::after {
+    width: 60px;
+    height: 60px;
+}
+
+/* Animations */
+@keyframes nqc-pulse {
+    0% {
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15), 0 0 0 0 currentColor;
+    }
+    70% {
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15), 0 0 0 15px transparent;
+    }
+    100% {
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15), 0 0 0 0 transparent;
+    }
+}
+
+@keyframes nqc-bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes nqc-shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px);
+    }
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+.nqc-animation-pulse {
+    animation: nqc-pulse 3s infinite;
+}
+
+.nqc-animation-bounce {
+    animation: nqc-bounce 2s infinite;
+}
+
+.nqc-animation-shake {
+    animation: nqc-shake 3s infinite;
+}
+
+/* Tooltip */
+.nqc-tooltip {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.85);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Tooltip appears on the left for right-positioned widgets (Arabic default) */
+.nqc-position-bottom-right .nqc-tooltip,
+.nqc-position-top-right .nqc-tooltip {
+    right: calc(100% + 12px);
+}
+
+/* Tooltip appears on the right for left-positioned widgets */
+.nqc-position-bottom-left .nqc-tooltip,
+.nqc-position-top-left .nqc-tooltip {
+    left: calc(100% + 12px);
+}
+
+/* Add arrow for better UX */
+.nqc-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-style: solid;
+}
+
+.nqc-position-bottom-right .nqc-tooltip::after,
+.nqc-position-top-right .nqc-tooltip::after {
+    left: 100%;
+    border-width: 5px 0 5px 6px;
+    border-color: transparent transparent transparent rgba(0, 0, 0, 0.85);
+}
+
+.nqc-position-bottom-left .nqc-tooltip::after,
+.nqc-position-top-left .nqc-tooltip::after {
+    right: 100%;
+    border-width: 5px 6px 5px 0;
+    border-color: transparent rgba(0, 0, 0, 0.85) transparent transparent;
+}
+
+.nqc-option-button:hover .nqc-tooltip {
+    opacity: 1;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    #nqc-floating-widget {
+        bottom: 20px !important;
+        right: 20px !important;
+        left: auto !important;
+        top: auto !important;
+    }
+
+    .nqc-main-button {
+        width: 55px;
+        height: 55px;
+    }
+
+    .nqc-main-button svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .nqc-main-button i {
+        font-size: 22px;
+    }
+
+    .nqc-option-button {
+        width: 45px;
+        height: 45px;
+    }
+
+    .nqc-option-button svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .nqc-option-button i {
+        font-size: 18px;
+    }
+
+    .nqc-contact-options {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nqc-main-button {
+        width: 50px;
+        height: 50px;
+    }
+
+    .nqc-main-button svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .nqc-main-button i {
+        font-size: 20px;
+    }
+
+    .nqc-option-button {
+        width: 42px;
+        height: 42px;
+    }
+
+    .nqc-option-button svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .nqc-option-button i {
+        font-size: 16px;
+    }
+}
+
+/* Print */
+@media print {
+    #nqc-floating-widget {
+        display: none !important;
+    }
+}
+
+/* Accessibility */
+.nqc-button:focus-visible {
+    outline: 3px solid rgba(255, 255, 255, 0.5);
+    outline-offset: 3px;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .nqc-tooltip {
+        background: rgba(255, 255, 255, 0.9);
+        color: #000;
+    }
+}
