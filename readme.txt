@@ -4,7 +4,7 @@ Tags: contact, floating button, whatsapp, click to chat, contact widget
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,6 +70,9 @@ translate it, and compile a `.mo`. An Arabic translation is included.
 4. The pixel events configuration screen.
 
 == Changelog ==
+
+= 1.0.1 =
+* Fixed the launcher z-index so the widget no longer floats on top of site modals/popups; it now sits below full-screen overlays.
 
 = 1.0.0 =
 * Initial release: floating contact widget, 9 button types, admin dashboard, click analytics, pixel events, and Arabic translation.

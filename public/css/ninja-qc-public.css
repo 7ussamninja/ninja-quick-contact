@@ -7,7 +7,10 @@
 /* Container */
 #nqc-floating-widget {
     position: fixed;
-    z-index: 999999;
+    /* Sane stacking: above page content, but BELOW site modals/menus (e.g. a
+       full-screen popup at 99999) so the launcher never floats on top of them.
+       Internal button/options/overlay z-indexes are relative to this context. */
+    z-index: 9990;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     direction: ltr;
 }

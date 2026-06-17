@@ -3,7 +3,7 @@
  * Plugin Name:       Ninja Quick Contact
  * Plugin URI:        https://github.com/7ussamninja/Ninja-Quick-Contact-Plugin
  * Description:       Professional floating contact widget with advanced customization options, click analytics, and pixel events integration. Adds a floating button that opens quick contact options such as WhatsApp, phone, email, Telegram, social media, and location.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Author:            Ninja (7ussam)
  * Author URI:        https://github.com/7ussamninja
  * Text Domain:       ninja-quick-contact
@@ -21,7 +21,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Define plugin constants
-define('NINJA_QC_VERSION', '1.0.0');
+define('NINJA_QC_VERSION', '1.0.1');
 define('NINJA_QC_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('NINJA_QC_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('NINJA_QC_PLUGIN_BASENAME', plugin_basename(__FILE__));
